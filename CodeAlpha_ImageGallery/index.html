@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <h1 class="logo">Image Gallery</h1>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h2>Discover Beautiful Imagery</h2>
+            <p>Explore our curated collection of stunning photographs from around the world.</p>
+        </div>
+    </header>
+
+    <main class="container" id="gallery">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="animals">Animals</button>
+            <button class="filter-btn" data-filter="technology">Technology</button>
+            <button class="filter-btn" data-filter="travel">Travel</button>
+            
+            <label for="image-upload" class="filter-btn upload-btn">
+                <i class="fas fa-upload"></i> Add Image
+            </label>
+            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Images will be dynamically loaded here by JavaScript -->
+            <div class="loading-spinner"></div>
+        </div>
+    </main>
+
+    <section id="about" class="container" style="padding: 60px 20px; text-align: center; margin-bottom: 40px;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-color);">About This Gallery</h2>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: var(--text-muted); line-height: 1.8;">
+            Welcome to CodeAlpha Image Gallery, a curated collection of stunning high-resolution photography. 
+            Explore beautiful captures across various categories including Nature, Animals, Technology, and Travel. 
+            Click on any image to view it in full screen.
+        </p>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p>&copy; 2026 CodeAlpha Image Gallery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-btn" id="close-btn">&times;</span>
+        <button class="nav-btn prev-btn" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+        <button class="nav-btn next-btn" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
